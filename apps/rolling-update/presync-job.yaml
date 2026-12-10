@@ -24,7 +24,7 @@ spec:
             - sh
             - -c
             - |
-              echo "Starting pre-deployment checks"
-              echo "Simulating database migration"
-              sleep 15
-              echo "Pre-deployment checks successful"
+              echo "Starting database migration"
+              sleep 10
+              echo "Database migration failed"
+              exit 1
