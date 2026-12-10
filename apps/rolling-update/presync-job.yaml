@@ -21,10 +21,10 @@ spec:
           image: busybox:1.36
 
           command:
-            - sh
-            - -c
-            - |
-              echo "Starting database migration"
-              sleep 10
-              echo "Database migration failed"
-              exit 1
+              - sh
+              - -c
+              - |
+                echo "Starting database migration"
+                sleep 10
+                echo "Database migration successful"
+                exit 0
