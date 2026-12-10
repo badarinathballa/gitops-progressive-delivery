@@ -1,0 +1,33 @@
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  name: syncfail-notification
+  namespace: gitops-rolling-update
+
+  annotations:
+    argocd.argoproj.io/hook: SyncFail
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+
+spec:
+  backoffLimit: 0
+
+  template:
+    spec:
+      restartPolicy: Never
+
+      containers:
+        - name: failure-notification
+          image: busybox:1.36
+
+          command:
+            - sh
+            - -c
+            - |
+              echo "ALERT: Argo CD synchronization failed"
+              echo "Application: rolling-update"
+              echo "Environment: gitops-rolling-update"
+              echo "DevOps team must investigate"
+              sleep 5
+              echo "Failure notification completed"
+              exit 0
