@@ -29,7 +29,7 @@ spec:
 
           env:
             - name: APP_COLOR
-              value: magenta
+              value: cyan
 
           ports:
             - name: http
