@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: rolling-update
+  namespace: argocd
+
+spec:
+  project: progressive-delivery
+
+  source:
+    repoURL: https://github.com/badarinathballa/gitops-progressive-delivery.git
+
+    targetRevision: main
+
+    path: apps/rolling-update
+
+  destination:
+    server: https://kubernetes.default.svc
+
+    namespace: gitops-rolling-update

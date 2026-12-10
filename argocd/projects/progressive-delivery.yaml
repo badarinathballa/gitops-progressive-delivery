@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+
+metadata:
+  name: progressive-delivery
+  namespace: argocd
+
+spec:
+  description: GitOps Progressive Delivery Project
+
+  sourceRepos:
+    - https://github.com/badarinathballa/gitops-progressive-delivery.git
+
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: 'gitops-*'
+
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
