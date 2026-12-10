@@ -1,0 +1,30 @@
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  name: presync-check
+  namespace: gitops-rolling-update
+
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+
+spec:
+  backoffLimit: 0
+
+  template:
+    spec:
+      restartPolicy: Never
+
+      containers:
+        - name: presync-check
+          image: busybox:1.36
+
+          command:
+            - sh
+            - -c
+            - |
+              echo "Starting pre-deployment checks"
+              echo "Simulating database migration"
+              sleep 15
+              echo "Pre-deployment checks successful"
