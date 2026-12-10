@@ -19,3 +19,8 @@ spec:
     server: https://kubernetes.default.svc
 
     namespace: gitops-rolling-update
+
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: false
