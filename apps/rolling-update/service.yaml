@@ -4,6 +4,8 @@ kind: Service
 metadata:
   name: color-app
   namespace: gitops-rolling-update
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
 
 spec:
   type: ClusterIP

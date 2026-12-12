@@ -3,6 +3,8 @@ kind: Deployment
 metadata:
   name: color-app
   namespace: gitops-rolling-update
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
 spec:
   replicas: 3
   revisionHistoryLimit: 3
@@ -27,10 +29,9 @@ spec:
         - name: color-app
           image: lmacademy/simple-color-app:1.0.0
 
-          env:
-            - name: APP_COLOR
-              value: cyan
-
+          envFrom:
+            - configMapRef:
+              name: color-app-config
           ports:
             - name: http
               containerPort: 3000
