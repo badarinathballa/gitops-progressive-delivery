@@ -24,6 +24,8 @@ spec:
     metadata:
       labels:
         app: color-app
+      annotations:
+        config-version: "2"
     spec:
       containers:
         - name: color-app
