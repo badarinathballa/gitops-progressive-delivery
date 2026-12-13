@@ -7,6 +7,6 @@ metadata:
     argocd.argoproj.io/sync-wave: "-2"
 
 data:
-  APP_COLOR: "orange"
+  APP_COLOR: "purple"
   APP_ENV: "development"
   LOG_LEVEL: "info"
