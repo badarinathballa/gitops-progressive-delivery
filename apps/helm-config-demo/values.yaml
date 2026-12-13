@@ -1,0 +1,10 @@
+replicaCount: 3
+
+image:
+  repository: lmacademy/simple-color-app
+  tag: "1.0.0"
+
+config:
+  APP_COLOR: "blue"
+  APP_ENV: "development"
+  LOG_LEVEL: "info"
