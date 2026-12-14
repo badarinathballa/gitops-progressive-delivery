@@ -1,0 +1,70 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+
+metadata:
+  name: list-demo
+  namespace: argocd
+
+spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
+
+  generators:
+    - list:
+        elements:
+          - environment: dev
+            color: blue
+            replicas: "1"
+
+          - environment: staging
+            color: orange
+            replicas: "2"
+
+          - environment: prod
+            color: green
+            replicas: "3"
+
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+
+  template:
+    metadata:
+      name: 'list-{{ .environment }}'
+
+    spec:
+      project: progressive-delivery
+
+      source:
+        repoURL: https://github.com/badarinathballa/gitops-progressive-delivery.git
+        targetRevision: main
+        path: apps/helm-config-demo
+
+        helm:
+          releaseName: 'list-{{ .environment }}'
+
+          parameters:
+            - name: config.APP_COLOR
+              value: '{{ .color }}'
+
+            - name: config.APP_ENV
+              value: '{{ .environment }}'
+
+            - name: replicaCount
+              value: '{{ .replicas }}'
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: 'gitops-list-{{ .environment }}'
+
+      syncPolicy:
+        automated:
+          enabled: true
+          prune: true
+          selfHeal: true
+
+        syncOptions:
+          - CreateNamespace=true
+
+        retry:
+          limit: 0
