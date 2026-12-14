@@ -1,0 +1,6 @@
+replicaCount: 2
+
+config:
+  APP_COLOR: "orange"
+  APP_ENV: "staging"
+  LOG_LEVEL: "info"

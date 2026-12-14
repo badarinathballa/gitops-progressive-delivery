@@ -7,6 +7,7 @@ metadata:
 
 spec:
   goTemplate: true
+
   goTemplateOptions:
     - missingkey=error
 
@@ -14,20 +15,8 @@ spec:
     - list:
         elements:
           - environment: dev
-            color: blue
-            replicas: "1"
-
           - environment: staging
-            color: orange
-            replicas: "2"
-
           - environment: prod
-            color: green
-            replicas: "3"
-
-          - environment: qa
-            color: purple
-            replicas: "1"
 
   syncPolicy:
     preserveResourcesOnDeletion: true
@@ -47,15 +36,8 @@ spec:
         helm:
           releaseName: 'list-{{ .environment }}'
 
-          parameters:
-            - name: config.APP_COLOR
-              value: '{{ .color }}'
-
-            - name: config.APP_ENV
-              value: '{{ .environment }}'
-
-            - name: replicaCount
-              value: '{{ .replicas }}'
+          valueFiles:
+            - 'values-{{ .environment }}.yaml'
 
       destination:
         server: https://kubernetes.default.svc

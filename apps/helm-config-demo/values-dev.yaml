@@ -1,0 +1,6 @@
+replicaCount: 1
+
+config:
+  APP_COLOR: "blue"
+  APP_ENV: "dev"
+  LOG_LEVEL: "debug"

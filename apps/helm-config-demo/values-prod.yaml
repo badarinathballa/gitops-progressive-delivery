@@ -1,0 +1,6 @@
+replicaCount: 3
+
+config:
+  APP_COLOR: "green"
+  APP_ENV: "prod"
+  LOG_LEVEL: "warn"
