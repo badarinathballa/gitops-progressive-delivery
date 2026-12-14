@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-of-apps-demo
+data:
+  MESSAGE: "Created automatically through App of Apps"
+  APP_ENV: "development"
