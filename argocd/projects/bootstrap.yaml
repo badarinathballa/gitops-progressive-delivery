@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+
+metadata:
+  name: bootstrap
+  namespace: argocd
+
+spec:
+  description: Project for managing Argo CD Applications
+
+  sourceRepos:
+    - https://github.com/badarinathballa/gitops-progressive-delivery.git
+
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: argocd
+
+  clusterResourceWhitelist: []
+
+  namespaceResourceWhitelist:
+    - group: argoproj.io
+      kind: Application
