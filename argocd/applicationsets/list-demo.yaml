@@ -25,6 +25,10 @@ spec:
             color: green
             replicas: "3"
 
+          - environment: qa
+            color: purple
+            replicas: "1"
+
   syncPolicy:
     preserveResourcesOnDeletion: true
 
