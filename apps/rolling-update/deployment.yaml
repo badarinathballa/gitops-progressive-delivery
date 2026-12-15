@@ -31,7 +31,7 @@ spec:
     spec:
       containers:
         - name: color-app
-          image: lmacademy/simple-color-app:invalid-version
+          image: lmacademy/simple-color-app:1.0.0
 
           envFrom:
             - configMapRef:
