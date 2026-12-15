@@ -1,0 +1,5 @@
+service: booking
+environment: prod
+namespace: gitops-file-booking-prod
+chartPath: apps/helm-config-demo
+valuesFile: values-prod.yaml

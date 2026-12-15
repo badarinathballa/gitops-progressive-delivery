@@ -1,0 +1,57 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+
+metadata:
+  name: git-file-demo
+  namespace: argocd
+
+spec:
+  goTemplate: true
+
+  goTemplateOptions:
+    - missingkey=error
+
+  generators:
+    - git:
+        repoURL: https://github.com/badarinathballa/gitops-progressive-delivery.git
+        revision: main
+
+        files:
+          - path: argocd/deployment-configs/*.yaml
+
+        requeueAfterSeconds: 60
+
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+
+  template:
+    metadata:
+      name: 'git-file-{{ .service }}-{{ .environment }}'
+
+    spec:
+      project: progressive-delivery
+
+      source:
+        repoURL: https://github.com/badarinathballa/gitops-progressive-delivery.git
+        targetRevision: main
+        path: '{{ .chartPath }}'
+
+        helm:
+          valueFiles:
+            - '{{ .valuesFile }}'
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{ .namespace }}'
+
+      syncPolicy:
+        automated:
+          enabled: true
+          prune: true
+          selfHeal: true
+
+        syncOptions:
+          - CreateNamespace=true
+
+        retry:
+          limit: 0

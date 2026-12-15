@@ -1,0 +1,5 @@
+service: payment
+environment: dev
+namespace: gitops-file-payment-dev
+chartPath: apps/helm-config-demo
+valuesFile: values-dev.yaml
