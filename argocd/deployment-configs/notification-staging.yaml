@@ -1,0 +1,5 @@
+service: notification
+environment: staging
+namespace: gitops-file-notification-staging
+chartPath: apps/helm-config-demo
+valuesFile: values-staging.yaml
