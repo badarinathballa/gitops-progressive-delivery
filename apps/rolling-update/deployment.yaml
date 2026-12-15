@@ -26,7 +26,7 @@ spec:
       labels:
         app: color-app
       annotations:
-        config-version: "2"
+        config-version: "3"
 
     spec:
       containers:
