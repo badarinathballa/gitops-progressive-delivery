@@ -15,7 +15,7 @@ spec:
     helm:
       releaseName: helm-config-demo
       valueFiles:
-        - values-invalid.yaml
+        - values.yaml
 
   destination:
     server: https://kubernetes.default.svc
